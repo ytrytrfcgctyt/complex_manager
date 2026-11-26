@@ -1,0 +1,5 @@
+# حماية ملفات الإعداد والبيانات
+<FilesMatch "^(config(\.sample)?\.php|schema\..*|permissions\.json|install\.lock|.*\.sql)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes

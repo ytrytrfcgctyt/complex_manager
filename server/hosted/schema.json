@@ -1,0 +1,579 @@
+{
+ "version": 4,
+ "system_tables": [
+  "sequences",
+  "audit_log",
+  "change_log"
+ ],
+ "tables": {
+  "settings": {
+   "tracked": true,
+   "cols": {
+    "k": "str",
+    "v": "text",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "k"
+    ]
+   ],
+   "indexes": []
+  },
+  "branches": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "note": "text",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "users": {
+   "tracked": true,
+   "cols": {
+    "username": "str",
+    "password_hash": "str",
+    "full_name": "str",
+    "role": "str",
+    "branch_id": "int",
+    "active": "bool",
+    "failed_attempts": "int",
+    "locked_until": "dt",
+    "language": "str",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "username"
+    ]
+   ],
+   "indexes": []
+  },
+  "currencies": {
+   "tracked": true,
+   "cols": {
+    "code": "str",
+    "name": "str",
+    "symbol": "str",
+    "rate": "rate",
+    "decimals": "int",
+    "is_main": "bool",
+    "is_preferred": "bool",
+    "active": "bool",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "code"
+    ]
+   ],
+   "indexes": []
+  },
+  "taxes": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "pct": "rate",
+    "active": "bool",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "owners": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "share_pct": "rate",
+    "phone": "str",
+    "active": "bool",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "complexes": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "address": "text",
+    "owner_id": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "buildings": {
+   "tracked": true,
+   "cols": {
+    "complex_id": "int",
+    "name": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "complex_id"
+    ]
+   ]
+  },
+  "unit_types": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "floors": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "unit_groups": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "price_month": "money",
+    "price_day": "money",
+    "price_night": "money",
+    "price_hour": "money",
+    "currency_id": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "units": {
+   "tracked": true,
+   "cols": {
+    "building_id": "int",
+    "code": "str",
+    "type_id": "int",
+    "floor_id": "int",
+    "group_id": "int",
+    "quantity": "int",
+    "rent_kind": "str",
+    "price": "money",
+    "currency_id": "int",
+    "status": "str",
+    "note": "text",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "building_id",
+     "code"
+    ]
+   ],
+   "indexes": [
+    [
+     "status"
+    ],
+    [
+     "group_id"
+    ]
+   ]
+  },
+  "prop_defs": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "kind": "str",
+    "diff_type": "str",
+    "diff_value": "money",
+    "applies_to": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "unit_props": {
+   "tracked": true,
+   "cols": {
+    "unit_id": "int",
+    "prop_id": "int",
+    "value": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "unit_id"
+    ]
+   ]
+  },
+  "tenants": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "phone": "str",
+    "national_id": "str",
+    "guarantor": "str",
+    "guarantor_phone": "str",
+    "address": "text",
+    "branch_id": "int",
+    "collector_id": "int",
+    "note": "text",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "name"
+    ],
+    [
+     "phone"
+    ]
+   ]
+  },
+  "attachments": {
+   "tracked": true,
+   "cols": {
+    "owner_type": "str",
+    "owner_id": "int",
+    "filename": "str",
+    "sha256": "str",
+    "path": "str",
+    "size": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "owner_type",
+     "owner_id"
+    ]
+   ]
+  },
+  "contracts": {
+   "tracked": true,
+   "cols": {
+    "no": "str",
+    "unit_id": "int",
+    "tenant_id": "int",
+    "unit_numbers": "text",
+    "start_date": "date",
+    "end_date": "date",
+    "rent_kind": "str",
+    "qty": "int",
+    "unit_count": "int",
+    "price": "money",
+    "currency_id": "int",
+    "tax_pct": "rate",
+    "service_fee": "money",
+    "service_kind": "str",
+    "deposit": "money",
+    "grace_days": "int",
+    "late_fee_enabled": "bool",
+    "late_fee_type": "str",
+    "late_fee_value": "money",
+    "status": "str",
+    "renewed_from": "int",
+    "collector_id": "int",
+    "branch_id": "int",
+    "note": "text",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "no"
+    ]
+   ],
+   "indexes": [
+    [
+     "unit_id"
+    ],
+    [
+     "tenant_id"
+    ],
+    [
+     "status"
+    ],
+    [
+     "end_date"
+    ]
+   ]
+  },
+  "contract_amendments": {
+   "tracked": true,
+   "cols": {
+    "contract_id": "int",
+    "effective_date": "date",
+    "new_price": "money",
+    "note": "text",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "contract_id"
+    ]
+   ]
+  },
+  "installments": {
+   "tracked": true,
+   "cols": {
+    "contract_id": "int",
+    "seq": "int",
+    "due_date": "date",
+    "rent": "money",
+    "tax": "money",
+    "service": "money",
+    "paid": "money",
+    "late_fee": "money",
+    "late_fee_waived": "bool",
+    "waived_by": "int",
+    "waive_reason": "str",
+    "status": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "contract_id"
+    ],
+    [
+     "due_date"
+    ],
+    [
+     "status"
+    ]
+   ]
+  },
+  "bookings": {
+   "tracked": true,
+   "cols": {
+    "unit_id": "int",
+    "tenant_id": "int",
+    "unit_count": "int",
+    "start_dt": "dt",
+    "end_dt": "dt",
+    "status": "str",
+    "deposit": "money",
+    "contract_id": "int",
+    "branch_id": "int",
+    "note": "text",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "unit_id",
+     "start_dt"
+    ]
+   ]
+  },
+  "expense_categories": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "kind": "str",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "employees": {
+   "tracked": true,
+   "cols": {
+    "name": "str",
+    "job": "str",
+    "pay_kind": "str",
+    "base_amount": "money",
+    "currency_id": "int",
+    "active": "bool",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "vouchers": {
+   "tracked": true,
+   "cols": {
+    "no": "str",
+    "kind": "str",
+    "vdate": "date",
+    "currency_id": "int",
+    "amount": "money",
+    "rate": "rate",
+    "contract_id": "int",
+    "installment_id": "int",
+    "tenant_id": "int",
+    "category_id": "int",
+    "owner_id": "int",
+    "employee_id": "int",
+    "description": "text",
+    "user_id": "int",
+    "branch_id": "int",
+    "status": "str",
+    "cancel_reason": "str",
+    "approved_by": "int",
+    "created_at": "dt",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "no"
+    ]
+   ],
+   "indexes": [
+    [
+     "vdate"
+    ],
+    [
+     "kind"
+    ],
+    [
+     "status"
+    ],
+    [
+     "contract_id"
+    ]
+   ]
+  },
+  "payroll_lines": {
+   "tracked": true,
+   "cols": {
+    "pay_month": "str",
+    "employee_id": "int",
+    "base": "money",
+    "qty": "real",
+    "bonus": "money",
+    "deduction": "money",
+    "net": "money",
+    "status": "str",
+    "voucher_id": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "pay_month"
+    ]
+   ]
+  },
+  "owner_draws": {
+   "tracked": true,
+   "cols": {
+    "owner_id": "int",
+    "ddate": "date",
+    "currency_id": "int",
+    "amount": "money",
+    "voucher_id": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "maintenance": {
+   "tracked": true,
+   "cols": {
+    "unit_id": "int",
+    "unit_count": "int",
+    "title": "str",
+    "priority": "str",
+    "status": "str",
+    "tech_name": "str",
+    "cost": "money",
+    "currency_id": "int",
+    "opened": "dt",
+    "closed": "dt",
+    "voucher_id": "int",
+    "charge_tenant": "bool",
+    "branch_id": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "status"
+    ]
+   ]
+  },
+  "periods": {
+   "tracked": true,
+   "cols": {
+    "pyear": "int",
+    "pmonth": "int",
+    "status": "str",
+    "locked_at": "dt",
+    "rates": "text",
+    "version": "int"
+   },
+   "unique": [
+    [
+     "pyear",
+     "pmonth"
+    ]
+   ],
+   "indexes": []
+  },
+  "cash_counts": {
+   "tracked": true,
+   "cols": {
+    "cdate": "date",
+    "currency_id": "int",
+    "book_balance": "money",
+    "actual": "money",
+    "diff": "money",
+    "user_id": "int",
+    "version": "int"
+   },
+   "unique": [],
+   "indexes": []
+  },
+  "sequences": {
+   "tracked": false,
+   "cols": {
+    "name": "str",
+    "value": "int"
+   },
+   "unique": [
+    [
+     "name"
+    ]
+   ],
+   "indexes": []
+  },
+  "audit_log": {
+   "tracked": false,
+   "cols": {
+    "ts": "dt",
+    "user_id": "int",
+    "action": "str",
+    "table_name": "str",
+    "record_id": "int",
+    "before_json": "text",
+    "after_json": "text"
+   },
+   "unique": [],
+   "indexes": [
+    [
+     "table_name",
+     "record_id"
+    ]
+   ]
+  },
+  "change_log": {
+   "tracked": false,
+   "cols": {
+    "ts": "dt",
+    "table_name": "str",
+    "record_id": "int",
+    "op": "str",
+    "user_id": "int",
+    "branch_id": "int"
+   },
+   "unique": [],
+   "indexes": []
+  }
+ }
+}

@@ -1,0 +1,6 @@
+flet==0.28.3
+cryptography>=42
+argon2-cffi>=23
+pyodbc>=5        # النمط الشبكي فقط
+# sqlcipher3-binary   # اختياري: تشفير قاعدة SQLite
+pytest>=8
